@@ -8,6 +8,7 @@ import {
   DollarSign,
   Settings,
   Users,
+  Award,
   Zap,
   LogOut,
   Menu,
@@ -20,6 +21,7 @@ import { useIsMobile } from "@core/hooks/use-mobile";
 
 const allNavigation = [
   { name: "Dashboard", href: "/app", icon: LayoutDashboard },
+  { name: "Score", href: "/app/score", icon: Award },
   { name: "Organograma", href: "/app/organograma", icon: GitBranch },
   { name: "PDI", href: "/app/pdi", icon: Target },
   { name: "Testes", href: "/app/testes", icon: ClipboardCheck },

@@ -106,3 +106,34 @@
     font-family: 'Poppins', sans-serif;
   }
 }
+
+/* ==================================================================
+   Impressão do Dossiê do Score Consolidado
+   Oculta sidebar/header/nav, expande main para toda a página,
+   preserva gráficos SVG e evita quebra de seção no meio.
+   ================================================================== */
+@media print {
+  aside, header, nav, .print-hidden {
+    display: none !important;
+  }
+
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+  }
+
+  body, * {
+    background: white !important;
+    color: black !important;
+  }
+
+  .dossie-content section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  svg {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
