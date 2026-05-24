@@ -10,7 +10,7 @@ Módulo de layout do app. Define a estrutura visual de todas as páginas autenti
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `src/layouts/AppLayout.tsx` | Layout wrapper — compõe sidebar + header + `<Outlet />` |
+| `src/layouts/AppLayout.tsx` | Layout wrapper — compõe sidebar + header + `<Outlet />`. Rastreia navegação: `logAcesso('page_view', pathname)` na troca de rota (via `@core/lib/activityLog`). |
 | `src/layouts/AppSidebar.tsx` | Sidebar com itens de navegação filtrados por role |
 | `src/layouts/AppHeader.tsx` | Header com nome do usuário, avatar e botão de logout |
 | `src/layouts/NavLink.tsx` | Componente de link de navegação com estado ativo |
@@ -36,6 +36,7 @@ const navItems = [
   { path: '/app/salarios', label: 'Salários', icon: DollarSign, roles: ['admin_geral', 'admin_ceo'] },
   { path: '/app/beneficios', label: 'Benefícios', icon: Gift, roles: [] },
   { path: '/app/usuarios', label: 'Usuários', icon: UserCog, roles: ['admin_geral'] },
+  { path: '/app/logs', label: 'Logs', icon: ScrollText, roles: ['admin_geral'] },
   { path: '/app/customizacao', label: 'Customização', icon: Palette, roles: ['admin_geral'] },
 ]
 

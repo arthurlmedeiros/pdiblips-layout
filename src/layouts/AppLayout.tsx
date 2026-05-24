@@ -1,16 +1,19 @@
 import { useEffect, useRef } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import AppSidebar from "@layout/components/AppSidebar";
 import AppHeader from "@layout/components/AppHeader";
 import { useAuth } from "@core/contexts/AuthContext";
 import { supabase } from "@core/integrations/supabase/client";
 import { useCustomTheme } from "@customizacao/hooks/useCustomTheme";
 import { useIsMobile } from "@core/hooks/use-mobile";
+import { logAcesso } from "@core/lib/activityLog";
 
 const AppLayout = () => {
   const { user } = useAuth();
   const checkedRef = useRef(false);
   const isMobile = useIsMobile();
+  const location = useLocation();
+  const lastPathRef = useRef<string | null>(null);
   useCustomTheme();
 
   useEffect(() => {
@@ -22,6 +25,14 @@ const AppLayout = () => {
       checkedRef.current = false;
     }
   }, [user]);
+
+  // Rastreia navegação (page_view) — só quando autenticado e a rota muda de fato.
+  useEffect(() => {
+    if (!user) return;
+    if (lastPathRef.current === location.pathname) return;
+    lastPathRef.current = location.pathname;
+    logAcesso("page_view", location.pathname);
+  }, [user, location.pathname]);
 
   return (
     <div className="min-h-screen bg-background">

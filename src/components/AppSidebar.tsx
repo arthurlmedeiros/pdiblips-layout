@@ -13,6 +13,7 @@ import {
   LogOut,
   Menu,
   X,
+  ScrollText,
 } from "lucide-react";
 import { cn } from "@core/lib/utils";
 import { useAuth } from "@core/contexts/AuthContext";
@@ -28,6 +29,7 @@ const allNavigation = [
   { name: "Salários", href: "/app/salarios", icon: DollarSign, roles: ["admin_geral", "admin_ceo"] as const },
   { name: "Benefícios", href: "/app/beneficios", icon: Database },
   { name: "Usuários", href: "/app/usuarios", icon: Users, roles: ["admin_geral"] as const },
+  { name: "Logs", href: "/app/logs", icon: ScrollText, roles: ["admin_geral"] as const },
   { name: "Customização", href: "/app/customizacao", icon: Settings, roles: ["admin_geral"] as const },
 ];
 
